@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Онлайн-генератор UTM-меток с макросами — Яндекс Директ, VK, Telegram</title>
+  <meta name="description" content="Бесплатный генератор UTM-меток для всех популярных рекламных систем, CRM, конструкторов сайтов и маркетплейсов." />
+  <link rel="canonical" href="https://akymatata-a11y.github.io/" />
+  <meta name="yandex-verification" content="546a33d160fdb282" />
+  <link rel="stylesheet" href="/styles.css" />
+  
+  <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(115170018, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115170018" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="logo">UTMka</a>
+      <a href="https://github.com/akymatata-a11y/utmka-ext" class="nav-cta" data-goal="click_ext" target="_blank" rel="noopener">Расширение для браузера</a>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Онлайн-генератор UTM-меток</h1><p class="intro">Бесплатный генератор UTM-меток для всех популярных рекламных систем, CRM, конструкторов сайтов и маркетплейсов.</p>
+<div class="card">
+  <div class="form-grid">
+    <div class="form-group full">
+      <label for="base_url">Адрес страницы (URL)</label>
+      <input type="url" id="base_url" placeholder="https://example.com" value="https://example.com" />
+    </div>
+    <div class="form-group">
+      <label for="utm_source">Источник кампании (utm_source)</label>
+      <input type="text" id="utm_source" value="yandex" placeholder="yandex" />
+    </div>
+    <div class="form-group">
+      <label for="utm_medium">Тип трафика (utm_medium)</label>
+      <input type="text" id="utm_medium" value="cpc" placeholder="cpc" />
+    </div>
+    <div class="form-group">
+      <label for="utm_campaign">Название кампании (utm_campaign)</label>
+      <input type="text" id="utm_campaign" value="{campaign_id}" placeholder="promo" />
+    </div>
+    <div class="form-group">
+      <label for="utm_content">Идентификатор объявления (utm_content)</label>
+      <input type="text" id="utm_content" value="{ad_id}" placeholder="banner_1" />
+    </div>
+    <div class="form-group full">
+      <label for="utm_term">Ключевое слово (utm_term)</label>
+      <input type="text" id="utm_term" value="{keyword}" placeholder="Необязательно" />
+    </div>
+  </div>
+  <div class="result-box">
+    <label for="result_url">Готовая ссылка с UTM-метками:</label>
+    <input type="text" id="result_url" class="result-url" readonly />
+    <div class="btn-row">
+      <button type="button" id="copy_btn" class="btn">Скопировать ссылку</button>
+      <button type="button" id="reset_btn" class="btn btn-secondary">Очистить поля</button>
+    </div>
+  </div>
+</div>
+<h2>Готовые шаблоны под популярные площадки</h2><div class="platforms-grid"><a class="platform-card" href="/utm-dlya-yandex-direct/"><strong>Яндекс Директ</strong><small>Контекстная реклама</small></a><a class="platform-card" href="/utm-dlya-vk-reklama/"><strong>VK Реклама</strong><small>Таргетированная реклама</small></a><a class="platform-card" href="/utm-dlya-telegram-ads/"><strong>Telegram Ads</strong><small>Мессенджеры</small></a><a class="platform-card" href="/utm-dlya-tilda/"><strong>Tilda</strong><small>Конструкторы сайтов</small></a><a class="platform-card" href="/utm-dlya-avito/"><strong>Авито</strong><small>Классифайды</small></a><a class="platform-card" href="/utm-dlya-yandex-business/"><strong>Яндекс Бизнес</strong><small>Геосервисы</small></a><a class="platform-card" href="/utm-dlya-bitrix24/"><strong>Битрикс24</strong><small>CRM-системы</small></a><a class="platform-card" href="/utm-dlya-amocrm/"><strong>amoCRM</strong><small>CRM-системы</small></a><a class="platform-card" href="/utm-dlya-getcourse/"><strong>GetCourse</strong><small>Онлайн-школы</small></a><a class="platform-card" href="/utm-dlya-dzen-promostranicy/"><strong>ПромоСтраницы / Дзен</strong><small>Контент-маркетинг</small></a><a class="platform-card" href="/utm-dlya-yandex-karty/"><strong>Яндекс Карты</strong><small>Геосервисы</small></a><a class="platform-card" href="/utm-dlya-posevov-telegram/"><strong>Посевы в Telegram</strong><small>Мессенджеры</small></a><a class="platform-card" href="/utm-dlya-youtube/"><strong>YouTube</strong><small>Видео</small></a><a class="platform-card" href="/utm-dlya-email/"><strong>Email-рассылки</strong><small>Рассылки</small></a><a class="platform-card" href="/utm-dlya-ozon/"><strong>Ozon (внешний трафик)</strong><small>Маркетплейсы</small></a><a class="platform-card" href="/utm-dlya-wildberries/"><strong>Wildberries</strong><small>Маркетплейсы</small></a><a class="platform-card" href="/utm-dlya-yandex-market/"><strong>Яндекс Маркет</strong><small>Маркетплейсы</small></a><a class="platform-card" href="/utm-dlya-tenchat/"><strong>TenChat</strong><small>Соцсети</small></a><a class="platform-card" href="/utm-dlya-rutube/"><strong>Rutube</strong><small>Видео</small></a><a class="platform-card" href="/utm-dlya-whatsapp/"><strong>WhatsApp</strong><small>Мессенджеры</small></a><a class="platform-card" href="/utm-dlya-vc-ru/"><strong>VC.ru</strong><small>Контент и блоги</small></a><a class="platform-card" href="/utm-dlya-2gis/"><strong>2ГИС</strong><small>Карты и справочники</small></a><a class="platform-card" href="/utm-dlya-promostranicy/"><strong>Яндекс ПромоСтраницы</strong><small>Реклама</small></a><a class="platform-card" href="/utm-dlya-marquiz/"><strong>Marquiz</strong><small>Квизы и лендинги</small></a><a class="platform-card" href="/utm-dlya-retailcrm/"><strong>RetailCRM</strong><small>CRM и аналитика</small></a></div><div class="cta-box"><div><strong>Генерируйте UTM-метки прямо в браузере</strong><p>Установите бесплатное расширение UTMka с историей ссылок и проверкой HTTP-ответа.</p></div><a href="https://github.com/akymatata-a11y/utmka-ext" class="nav-cta" data-goal="click_ext" target="_blank" rel="noopener">Установить UTMka</a></div><div class="cta-box" style="background:#f0fdf4;border-color:#bbf7d0;"><div><strong>Кешбэк до 10% на рекламу в Яндекс Директ и VK</strong><p>Подключите рекламные кабинеты через проверенный сервис и возвращайте часть бюджета каждый месяц.</p></div><div class="btn-row"><a href="https://vitamin.tools/?friend=d74a2b78-c054-4724-8332-ced799829ca6" class="nav-cta" data-goal="click_partner" style="background:#16a34a;" target="_blank" rel="nofollow noopener">Vitamin.tools</a><a href="https://click.ru/ref/e67a524f7b062de9" class="nav-cta" data-goal="click_partner" style="background:#15803d;" target="_blank" rel="nofollow noopener">Click.ru</a></div></div>
+  </main>
+  <footer>
+    <div class="container">
+      © 2026 UTMka — Бесплатный онлайн-генератор UTM-меток для маркетологов и бизнеса.
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

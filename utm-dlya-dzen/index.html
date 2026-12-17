@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="yandex-verification" content="546a33d160fdb282" />
+  <title>Генератор UTM-меток для ПромоСтраниц Яндекса и каналов в Дзене</title>
+  <meta name="description" content="Создайте UTM-метки для бесшовного перехода из ПромоСтраниц Яндекса и статей в Дзене на ваш сайт. Отслеживание дочитываний и конверсий в Метрике.">
+  <link rel="canonical" href="https://akymatata-a11y.github.io/utm-dlya-dzen/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Генератор UTM-меток для ПромоСтраниц Яндекса и каналов в Дзене">
+  <meta property="og:description" content="Создайте UTM-метки для бесшовного перехода из ПромоСтраниц Яндекса и статей в Дзене на ваш сайт. Отслеживание дочитываний и конверсий в Метрике.">
+  <meta property="og:url" content="https://akymatata-a11y.github.io/utm-dlya-dzen/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Работает ли технология Scroll2Site с UTM-метками?", "acceptedAnswer": {"@type": "Answer", "text": "Да, при бесшовном переходе в конце статьи ПромоСтраницы открывают целевой URL вместе со всеми указанными вами UTM-параметрами."}}]}</script>
+  <style>
+:root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --primary: #2563eb; --primary-hover: #1d4ed8; --green: #16a34a; --accent-bg: #eff6ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 10; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; }
+.logo span { color: var(--text); }
+.ext-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.ext-badge:hover { background: var(--primary-hover); }
+main { padding: 28px 0 48px; }
+.breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.breadcrumbs a { color: var(--primary); text-decoration: none; }
+h1 { font-size: 28px; line-height: 1.25; margin-bottom: 12px; }
+h2 { font-size: 21px; margin: 28px 0 12px; }
+.intro { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 22px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.preset-btn { background: #f1f5f9; border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.field { margin-bottom: 12px; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; }
+input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
+.result-box { background: #f1f5f9; padding: 14px; border-radius: 10px; margin-top: 8px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn-primary { background: var(--green); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.promo-banner { background: var(--accent-bg); border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.promo-banner strong { display: block; font-size: 16px; color: #1e3a8a; margin-bottom: 2px; }
+.promo-banner p { font-size: 14px; color: #1e40af; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { background: #f8fafc; font-weight: 700; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; color: #b91c1c; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: 700; margin-bottom: 6px; }
+.faq-a { color: var(--muted); font-size: 15px; }
+.links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.platform-link { display: block; background: var(--card); border: 1px solid var(--border); padding: 12px 14px; border-radius: 10px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
+.platform-link:hover { border-color: var(--primary); color: var(--primary); }
+.platform-link small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+.partner-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #ffffff; }
+.partner-card a { display: inline-block; margin-top: 8px; color: var(--primary); font-weight: 600; text-decoration: none; font-size: 14px; }
+footer { border-top: 1px solid var(--border); background: var(--card); padding: 20px 0; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body><header><div class="container nav"><a href="/" class="logo">UTM<span>ka</span></a><a href="https://addons.opera.com/ru/extensions/" target="_blank" rel="noopener" class="ext-badge">Расширение для браузера</a></div></header><main class="container"><nav class="breadcrumbs"><a href="/">Главная</a> → <span>Контент-маркетинг</span> → <span>ПромоСтраницы и Дзен</span></nav><h1>Генератор UTM-меток для ПромоСтраниц и Дзена</h1><p class="intro">В ПромоСтраницах Яндекса пользователь сначала читает вовлекающую статью, а затем скроллит до конца (технология Scroll2Site) и попадает на ваш сайт. Правильная UTM-метка позволяет отделить этот тёплый трафик от обычного Директа.</p><div class="card"><div class="field"><label for="base-url">Адрес посадочной страницы (URL сайта)</label><input type="text" id="base-url" value="https://example.ru/" oninput="buildUtm()"></div><div class="grid-2"><div class="field"><label for="utm-source">Источник (utm_source) *</label><input type="text" id="utm-source" value="promopages" oninput="buildUtm()"></div><div class="field"><label for="utm-medium">Тип трафика (utm_medium) *</label><input type="text" id="utm-medium" value="cpc" oninput="buildUtm()"></div><div class="field"><label for="utm-campaign">Кампания (utm_campaign)</label><input type="text" id="utm-campaign" value="article_1" oninput="buildUtm()"></div><div class="field"><label for="utm-content">Объявление (utm_content)</label><input type="text" id="utm-content" value="scroll2site" oninput="buildUtm()"></div><div class="field"><label for="utm-term">Ключевое слово (utm_term)</label><input type="text" id="utm-term" value="" oninput="buildUtm()"></div></div><div class="result-box"><label for="result-url">Готовая ссылка с UTM-метками:</label><textarea id="result-url" rows="2" readonly></textarea><div class="btn-row"><button type="button" class="btn-primary" id="copy-btn" onclick="copyResult()">Скопировать ссылку</button><button type="button" class="btn-secondary" onclick="cleanOldUtm()">Очистить старые UTM из URL</button></div></div></div><div class="card"><h2>Параметры и макросы для Яндекс Дзена (ПромоСтраницы)</h2><table><thead><tr><th>Параметр / Макрос</th><th>Назначение в аналитике</th></tr></thead><tbody><tr><td><code>utm_source=promopages</code></td><td>Источник трафика — ПромоСтраницы Яндекса</td></tr><tr><td><code>utm_medium=cpc</code></td><td>Модель оплаты за дочитывания и переходы</td></tr><tr><td><code>utm_campaign</code></td><td>Название рекламной кампании или темы статьи</td></tr><tr><td><code>utm_content</code></td><td>Точка перехода: scroll2site (бесшовный переход) или inline_link (ссылка в тексте)</td></tr></tbody></table></div><div class="card"><h2>Частые вопросы по настройке UTM для Яндекс Дзена (ПромоСтраницы)</h2><div class='faq-item'><div class='faq-q'>Работает ли технология Scroll2Site с UTM-метками?</div><div class='faq-a'>Да, при бесшовном переходе в конце статьи ПромоСтраницы открывают целевой URL вместе со всеми указанными вами UTM-параметрами.</div></div></div><h2>Шаблоны UTM-меток для других площадок</h2><div class="links-grid"><a class="platform-link" href="/utm-dlya-yandex-direct/">UTM-метки для Яндекс Директа<small>Рекламные сети</small></a><a class="platform-link" href="/utm-dlya-vk-reklama/">UTM-метки для VK Рекламы<small>Рекламные сети</small></a><a class="platform-link" href="/utm-dlya-telegram-ads/">UTM-метки для Telegram Ads<small>Мессенджеры и соцсети</small></a><a class="platform-link" href="/utm-dlya-tilda/">UTM-метки для сайтов на Tilda (Тильда)<small>Конструкторы сайтов</small></a><a class="platform-link" href="/utm-dlya-avito/">UTM-метки для Авито (Avito)<small>Классифайды и маркетплейсы</small></a><a class="platform-link" href="/utm-dlya-yandex-business/">UTM-метки для Яндекс Бизнеса и Яндекс Карт<small>Геосервисы и справочники</small></a><a class="platform-link" href="/utm-dlya-bitrix24/">UTM-метки для Битрикс24 (CRM)<small>CRM-системы</small></a><a class="platform-link" href="/utm-dlya-amocrm/">UTM-метки для amoCRM<small>CRM-системы</small></a><a class="platform-link" href="/utm-dlya-getcourse/">UTM-метки для GetCourse (Геткурс)<small>Онлайн-школы и EdTech</small></a><a class="platform-link" href="/utm-dlya-utm-dlya-yandex-karty/">UTM-метки для Яндекс Карты<small>Геосервисы</small></a><a class="platform-link" href="/utm-dlya-utm-dlya-posevov-telegram/">UTM-метки для Посевы в Telegram<small>Мессенджеры</small></a><a class="platform-link" href="/utm-dlya-utm-dlya-youtube/">UTM-метки для YouTube<small>Видео</small></a><a class="platform-link" href="/utm-dlya-utm-dlya-email/">UTM-метки для Email-рассылки<small>Рассылки</small></a><a class="platform-link" href="/utm-dlya-utm-dlya-ozon/">UTM-метки для Ozon (внешний трафик)<small>Маркетплейсы</small></a></div><div style="margin-bottom:24px;"></div><div class="promo-banner"><div><strong>Генерируйте UTM-метки в 1 клик прямо на любой вкладке браузера</strong><p>Бесплатное расширение UTMka само подставляет URL сайта и проверяет статус 200 OK без редиректов.</p></div><a href="https://addons.opera.com/ru/extensions/" target="_blank" rel="noopener" class="ext-badge">Установить расширение UTMka</a></div><div class="card"><h2>Инструменты экономии рекламного бюджета</h2><div class="partner-grid"><div class="partner-card"><strong>Возврат до 15% от расходов на рекламу</strong><p style="font-size:14px;color:#475569;margin-top:4px;">Единый рекламный кабинет для Яндекс Директа, VK Рекламы и Telegram Ads с кешбэком и закрывающими документами.</p><a href=" https://click.ru/ref/e67a524f7b062de9" target="_blank" rel="nofollow noopener">Подключить кешбэк на рекламу →</a></div><div class="partner-card"><strong>Защита Яндекс Директа от скликивания</strong><p style="font-size:14px;color:#475569;margin-top:4px;">Автоматическая блокировка ботов и конкурентов, скликивающих бюджет по вашим UTM-меткам.</p><a href="https://my.botfaqtor.ru/register?partner_id=AVW2" target="_blank" rel="nofollow noopener">Проверить сайт на ботов бесплатно →</a></div></div></div></main><footer><div class="container">UTMka.ru — бесплатный онлайн-генератор UTM-меток и браузерное расширение для маркетологов.</div></footer><script>
+const PRESETS = {
+  yandex: { source: "yandex", medium: "cpc", campaign: "{campaign_id}", content: "{ad_id}", term: "{keyword}" },
+  vk: { source: "vk", medium: "cpc", campaign: "{{campaign_id}}", content: "{{ad_id}}", term: "{{geo}}" },
+  tg: { source: "telegram", medium: "cpc", campaign: "tg_ads", content: "channel_1", term: "" },
+  avito: { source: "avito", medium: "referral", campaign: "avito_shop", content: "profile_link", term: "" },
+  custom: { source: "", medium: "", campaign: "", content: "", term: "" }
+};
+
+function setPreset(key, btn) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const p = PRESETS[key] || PRESETS.custom;
+  document.getElementById('utm-source').value = p.source;
+  document.getElementById('utm-medium').value = p.medium;
+  document.getElementById('utm-campaign').value = p.campaign;
+  document.getElementById('utm-content').value = p.content;
+  document.getElementById('utm-term').value = p.term;
+  buildUtm();
+}
+
+function cleanOldUtm() {
+  const input = document.getElementById('base-url');
+  try {
+    const u = new URL(input.value.trim());
+    const toDel = [];
+    u.searchParams.forEach((_, k) => { if (k.toLowerCase().startsWith('utm_')) toDel.push(k); });
+    toDel.forEach(k => u.searchParams.delete(k));
+    input.value = u.toString();
+  } catch (e) {}
+  buildUtm();
+}
+
+function encodeKeepBraces(val) {
+  return encodeURIComponent(val).replace(/%7B/gi, '{').replace(/%7D/gi, '}');
+}
+
+function buildUtm() {
+  const raw = document.getElementById('base-url').value.trim();
+  const out = document.getElementById('result-url');
+  if (!raw) { out.value = ''; return; }
+
+  const fields = [
+    ['utm_source', document.getElementById('utm-source').value.trim()],
+    ['utm_medium', document.getElementById('utm-medium').value.trim()],
+    ['utm_campaign', document.getElementById('utm-campaign').value.trim()],
+    ['utm_content', document.getElementById('utm-content').value.trim()],
+    ['utm_term', document.getElementById('utm-term').value.trim()]
+  ].filter(([, v]) => v !== '');
+
+  if (!fields.length) { out.value = raw; return; }
+
+  const [basePart, hashPart] = raw.split('#');
+  const sep = basePart.includes('?') ? '&' : '?';
+  const qs = fields.map(([k, v]) => `${encodeURIComponent(k)}=${encodeKeepBraces(v)}`).join('&');
+  out.value = `${basePart}${sep}${qs}${hashPart ? '#' + hashPart : ''}`;
+}
+
+function copyResult() {
+  const out = document.getElementById('result-url');
+  if (!out.value) return;
+  navigator.clipboard.writeText(out.value);
+  const btn = document.getElementById('copy-btn');
+  const old = btn.textContent;
+  btn.textContent = 'Скопировано!';
+  setTimeout(() => btn.textContent = old, 1500);
+}
+
+document.addEventListener('DOMContentLoaded', buildUtm);
+</script></body></html>
